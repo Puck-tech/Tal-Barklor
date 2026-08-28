@@ -1,0 +1,59 @@
+:root {
+  --tal-deep-blue: #1c6e8c;
+  --tal-navy: #145a6e;
+  --tal-yellow: #f4d03f;
+  --tal-gold: #ffd700;
+  --tal-cyan: #7ed7c6;
+  --tal-sky: #b8e3f0;
+  --tal-white: #ffffff;
+  --tal-cream: #fef9e7;
+  --tal-shadow: rgba(20, 90, 110, 0.25);
+
+  --font-display: 'Cinzel Decorative', serif;
+  --font-body: 'Lato', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--tal-navy);
+  background-color: var(--tal-cream);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0 0 0.5em;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--tal-navy);
+  text-decoration: none;
+}
+
+main {
+  min-height: 100vh;
+}
+
+.container {
+  width: min(1100px, 92vw);
+  margin-inline: auto;
+}
