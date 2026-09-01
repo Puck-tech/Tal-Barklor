@@ -2,7 +2,7 @@
   import LuzzuLogo from './LuzzuLogo.svelte';
 </script>
 
-<footer id="contact" class="site-footer">
+<footer class="site-footer">
   <div class="container footer-content">
     <div class="footer-brand">
       <LuzzuLogo size={48} />

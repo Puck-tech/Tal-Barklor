@@ -23,29 +23,70 @@
     }
   ];
 
+  const AUTO_ROTATE_MS = 5000;
+
   let current = $state(0);
+  let isHovered = $state(false);
+  let isFocused = $state(false);
+  let autoRotateInterval: ReturnType<typeof setInterval> | null = null;
+
+  function startAutoRotate(): void {
+    stopAutoRotate();
+    autoRotateInterval = setInterval(advance, AUTO_ROTATE_MS);
+  }
+
+  function stopAutoRotate(): void {
+    if (autoRotateInterval) {
+      clearInterval(autoRotateInterval);
+      autoRotateInterval = null;
+    }
+  }
+
+  function advance(): void {
+    current = (current + 1) % slides.length;
+  }
 
   function next(): void {
     current = (current + 1) % slides.length;
+    startAutoRotate();
   }
 
   function previous(): void {
     current = (current - 1 + slides.length) % slides.length;
+    startAutoRotate();
   }
 
   function goTo(index: number): void {
     current = index;
+    startAutoRotate();
   }
 
   function handleKeydown(event: KeyboardEvent): void {
     if (event.key === 'ArrowRight') next();
     if (event.key === 'ArrowLeft') previous();
   }
+
+  $effect(() => {
+    if (isHovered || isFocused) {
+      stopAutoRotate();
+    } else {
+      startAutoRotate();
+    }
+    return () => stopAutoRotate();
+  });
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
 
-<section id="gallery" class="gallery-section">
+<section
+  id="gallery"
+  class="gallery-section"
+  aria-label="From the Kitchen gallery"
+  onmouseenter={() => isHovered = true}
+  onmouseleave={() => isHovered = false}
+  onfocusin={() => isFocused = true}
+  onfocusout={() => isFocused = false}
+>
   <div class="container">
     <header class="section-header">
       <h2>From the Kitchen</h2>
@@ -53,7 +94,7 @@
     </header>
 
     <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Food gallery">
-      <div class="carousel-viewport">
+      <div class="carousel-viewport" aria-live="polite" aria-atomic="true">
         {#each slides as slide, index}
           <figure
             class="carousel-slide"

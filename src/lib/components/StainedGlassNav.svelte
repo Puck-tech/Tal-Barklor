@@ -38,6 +38,7 @@
     align-items: flex-end;
     color: var(--tal-white);
     background: var(--tal-navy);
+    border-bottom: 3px solid var(--tal-yellow);
     box-shadow: 0 4px 12px var(--tal-shadow);
   }
 
